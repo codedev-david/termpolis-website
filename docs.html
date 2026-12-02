@@ -2502,7 +2502,7 @@ $env:ANTHROPIC_API_KEY      # PowerShell</code></pre>
                   <tr><td><strong>Read terminal output</strong></td><td>off</td><td>List the terminals in this desktop&rsquo;s sidebar, each with its name and working folder, and stream the output of the one the phone has open. Swarm workers are never listed and can&rsquo;t be opened from a phone.</td></tr>
                   <tr><td><strong>Start terminals</strong></td><td>off</td><td>Marked as sensitive. Start a terminal on this desktop. The app offers AI terminals only: Claude, Codex or Gemini (<code>agy</code>), in a folder picked by browsing this computer&rsquo;s folders. Since v1.60 the folder must be in your home folder or, on Windows, on another local drive (<code>D:\</code>, <code>E:\</code> and so on). The system drive outside your home folder, <code>/</code> outside your home folder, and network paths (<code>\\server\share</code>) are refused, for browsing and as a terminal&rsquo;s folder; links are followed before the check. The agent asks before it edits files or runs commands, as it would if you had started it yourself, unless <em>Let agents started from a phone run unattended</em> is on (below).</td></tr>
                   <tr><td><strong>Type into terminals</strong></td><td>off</td><td>Type into any open terminal and press Enter. This is a keyboard: it skips the command checks the AI terminals run behind, so anything the phone types runs as you.</td></tr>
-                  <tr><td><strong>Close terminals</strong></td><td>off</td><td>Close any terminal. The phone asks for confirmation first (Close button from the phone app&rsquo;s next release).</td></tr>
+                  <tr><td><strong>Close terminals</strong></td><td>off</td><td>Close any terminal. The phone asks for confirmation first (Close button since phone app 1.3.0).</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2543,7 +2543,7 @@ $env:ANTHROPIC_API_KEY      # PowerShell</code></pre>
                 terminal, named after the agent and the folder, for example &ldquo;Claude &middot;
                 myrepo&rdquo;. The desktop adds it to its sidebar like any terminal you open, so it
                 stays in the phone&rsquo;s list too.</li>
-              <li><strong>Close terminal</strong> (from the phone app&rsquo;s next release): on a
+              <li><strong>Close terminal</strong> (phone app 1.3.0 and later): on a
                 terminal&rsquo;s screen, with <em>Close terminals</em>, or with <em>Start terminals</em> for
                 a terminal the phone started. The phone asks first. A desktop before v1.60 accepts it only
                 with <em>Close terminals</em>, and the phone says so.</li>
@@ -2577,10 +2577,10 @@ $env:ANTHROPIC_API_KEY      # PowerShell</code></pre>
               <li><strong>After 30 days</strong> without contact, the desktop forgets a phone. Pair it
                 again to reconnect.</li>
               <li><strong>Deleting the app.</strong> iOS keeps an app&rsquo;s Keychain entries after it is
-                deleted, so with the current app, unpair first. From the phone app&rsquo;s next release,
+                deleted. Since phone app 1.3.0,
                 the first launch after a reinstall erases what the old install left (pairings, keys and the
                 cached subscription status) before reading anything; a paid subscription is then found
-                again through the App Store. The desktop still lists the phone until you revoke it.</li>
+                again through the App Store. On an older phone app, unpair first. The desktop still lists the phone until you revoke it.</li>
             </ul>
 
             <h3 id="remote-security">How it is secured</h3>

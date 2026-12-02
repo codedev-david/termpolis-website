@@ -55,7 +55,7 @@
 
     <main class="legal">
       <h1>Privacy Policy</h1>
-      <p class="stamp">Effective 12 November 2026 · Covers the Termpolis desktop app, the Termpolis Remote phone app, and the pairing relay.</p>
+      <p class="stamp">Effective 2 December 2026 · Covers the Termpolis desktop app, the Termpolis Remote phone app, and the pairing relay.</p>
 
       <div class="callout">
         <p><strong>The short version.</strong> Termpolis runs on your computer. Your code,
@@ -216,7 +216,7 @@
       home one, say. Each pairing has its own private key and its own record, written to the
       keystore separately, so no two desktops see the same phone identity and forgetting one
       leaves the rest untouched.</p>
-      <p>The phone also keeps, in the same keystore, the App Store's last answer on whether your relay subscription is active, so the app can still let you in when the App Store cannot be reached. From the phone app's next release it also keeps a small marker outside the keystore that says the app has been set up on this install (see section 6). That is the whole list. Terminal output reaches the phone encrypted, is held in
+      <p>The phone also keeps, in the same keystore, the App Store's last answer on whether your relay subscription is active, so the app can still let you in when the App Store cannot be reached. Since version 1.3.0 it also keeps a small marker outside the keystore that says the app has been set up on this install (see section 6). That is the whole list. Terminal output reaches the phone encrypted, is held in
       memory while the app is open, and is never written to disk. Unpairing erases the key
       and the record for that desktop, and it works whether or not the relay is reachable.</p>
 
@@ -281,7 +281,7 @@
       than by asking us:</p>
       <ul>
         <li><strong>Erase everything on the phone:</strong> forget each desktop in Settings,
-        which destroys its key and record. Deleting the app is not a reliable way to erase them, because iOS can keep an app's Keychain items after it is deleted, and in the current release nothing in the app erases its cached answer on whether your relay subscription is active. From the phone app's next release, the first launch after a reinstall erases the pairings, keys and cached subscription answer the old install left, before anything reads them; it recognises a reinstall by a marker iOS deletes with the app, and your subscription is found again through the App Store.</li>
+        which destroys its key and record. Deleting the app is not a reliable way to erase them, because iOS can keep an app's Keychain items after it is deleted, and before version 1.3.0 nothing in the app erased its cached answer on whether your relay subscription is active. Since version 1.3.0, the first launch after a reinstall erases the pairings, keys and cached subscription answer the old install left, before anything reads them; it recognises a reinstall by a marker iOS deletes with the app, and your subscription is found again through the App Store.</li>
         <li><strong>Cut the phone off from one desktop:</strong> revoke the device in that
         desktop's Remote settings. Either end is enough — the channel cannot be re-opened
         without both. Any other desktops the phone is paired with are unaffected.</li>
