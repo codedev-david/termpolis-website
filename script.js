@@ -61,41 +61,6 @@ function copyInstallCmd(event) {
   }
 }
 
-// Direct download from GitHub releases
-function downloadRelease(platform, event) {
-  event.preventDefault();
-  var link = event.currentTarget;
-  var originalText = link.textContent;
-  link.textContent = 'Fetching latest release…';
-
-  fetch('https://api.github.com/repos/codedev-david/termpolis/releases/latest')
-    .then(function (res) { return res.json(); })
-    .then(function (release) {
-      var asset = release.assets.find(function (a) {
-        var name = a.name.toLowerCase();
-        if (platform === 'windows') return name.endsWith('.exe');
-        if (platform === 'mac-arm64') return name.endsWith('.dmg') && name.includes('arm64');
-        if (platform === 'mac-x64') return name.endsWith('.dmg') && !name.includes('arm64');
-        if (platform === 'linux-deb') return name.endsWith('.deb');
-        if (platform === 'linux-appimage') return name.endsWith('.appimage');
-        // Back-compat: older links that passed 'linux' still resolve to AppImage.
-        if (platform === 'linux') return name.endsWith('.appimage');
-        return false;
-      });
-      if (asset) {
-        window.location.href = asset.browser_download_url;
-      } else {
-        window.location.href = 'https://github.com/codedev-david/termpolis/releases/latest';
-      }
-    })
-    .catch(function () {
-      window.location.href = 'https://github.com/codedev-david/termpolis/releases/latest';
-    })
-    .finally(function () {
-      link.textContent = originalText;
-    });
-}
-
 /* Nav overflow affordance. The header pill fits all 12 links at normal desktop widths
    (styles.css trims the nav type + gaps), but narrow/scaled displays fall back to internal
    horizontal scroll. Toggle `.is-overflowing` so the right edge fades to signal more links,

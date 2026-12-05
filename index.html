@@ -485,7 +485,7 @@
               <h3>Windows</h3>
               <p>One-click NSIS installer; installs per user, no admin rights needed.</p>
               <span class="signed-badge">Code Signed (SSL.com)</span>
-              <a href="#" data-platform="windows" onclick="downloadRelease('windows', event)">Download for Windows</a>
+              <a href="/download/windows" data-platform="windows">Download for Windows</a>
               <p class="smartscreen-note">* Windows SmartScreen may show a warning for new software. Click <strong>"More info"</strong> then <strong>"Run anyway"</strong> to proceed. Termpolis is digitally signed and safe to install.</p>
             </article>
             <article class="download-card">
@@ -493,14 +493,14 @@
               <h3>macOS</h3>
               <p>DMG with full Unicode support.</p>
               <span class="signed-badge">Signed &amp; Notarized (Apple)</span>
-              <a href="#" data-platform="mac-arm64" onclick="downloadRelease('mac-arm64', event)">Download for Mac (Apple Silicon)</a>
-              <a href="#" data-platform="mac-x64" onclick="downloadRelease('mac-x64', event)" class="download-alt">Download for Mac (Intel)</a>
+              <a href="/download/mac-arm64" data-platform="mac-arm64">Download for Mac (Apple Silicon)</a>
+              <a href="/download/mac-x64" data-platform="mac-x64" class="download-alt">Download for Mac (Intel)</a>
             </article>
             <article class="download-card">
               <span class="platform-dot linux"></span>
               <h3>Linux</h3>
               <p>.deb for Debian/Ubuntu, AppImage for everyone else.</p>
-              <a href="#" data-platform="linux-deb" onclick="downloadRelease('linux-deb', event)">Download .deb (Debian/Ubuntu)</a>
+              <a href="/download/linux-deb" data-platform="linux-deb">Download .deb (Debian/Ubuntu)</a>
               <div class="install-cmd" title="Copy install command">
                 <span class="install-cmd-label">Then in the Downloads folder, run:</span>
                 <button type="button" class="install-cmd-box" onclick="copyInstallCmd(event)">
@@ -509,7 +509,7 @@
                 </button>
                 <span class="install-cmd-note">(apt installs the dependencies the package declares. If the .deb is in your home folder, apt may print a notice that the download is performed unsandboxed as root; that is harmless and the install continues. The launcher ships with <code>--no-sandbox</code> already baked in and the postinst refreshes the desktop and icon caches, so the dock icon Just Works.)</span>
               </div>
-              <a href="#" data-platform="linux-appimage" onclick="downloadRelease('linux-appimage', event)" class="download-alt">AppImage (other distros)</a>
+              <a href="/download/linux-appimage" data-platform="linux-appimage" class="download-alt">AppImage (other distros)</a>
             </article>
           </div>
         </div>
