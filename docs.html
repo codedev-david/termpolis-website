@@ -1983,7 +1983,7 @@ $env:ANTHROPIC_API_KEY      # PowerShell</code></pre>
             <h3>Spending fewer tokens per task (v1.55)</h3>
             <ul class="docs-list">
               <li><strong>One row per lever.</strong> The receipt lists routing, late elision, relay, focused recall, graph first and lean output. A row says <em>measured against the holdout</em> only once its comparison clears a 99% interval; until then it says <em>collecting (n of N)</em>, and a lever without a randomised holdout is shown as an observed count, never as a saving.</li>
-              <li><strong>Fresh session.</strong> Offered before compaction since v1.59 (see <em>Offered before compaction</em> below). Before Claude Code compacts, it is asked to keep decisions and their reasons, file paths touched, the open next step and failing test names; afterwards your prompt is relayed so the new context starts on task.</li>
+              <li><strong>Fresh session.</strong> Automatic since v1.63.6 (see <em>Automatic fresh session</em> below). Before Claude Code compacts, it is asked to keep decisions and their reasons, file paths touched, the open next step and failing test names; afterwards your prompt is relayed so the new context starts on task.</li>
               <li><strong>Part of a result.</strong> <code>retrieve_full</code> takes <code>lines</code> (for example <code>120-180</code>) or <code>grep</code>, so an agent can fetch the slice it needs instead of the whole cached output.</li>
               <li><strong>Outline first.</strong> Before Claude reads a whole file over 1,500 lines, it is offered an outline of at most 60 lines. Only the path is sent to Termpolis.</li>
             </ul>
@@ -2025,16 +2025,33 @@ $env:ANTHROPIC_API_KEY      # PowerShell</code></pre>
               has to fit inside.
             </p>
             <div class="docs-callout">
-              <strong>It only ever advises.</strong> Session depth never ends a session on its
-              own: since v1.59 it can offer the <strong>Fresh session</strong> button, and only your click
-              starts one. The arithmetic cannot prove the thing
+              <strong>Depth advises; the relay acts.</strong> The depth curve never ends a session on its
+              own. Since v1.63.6 the <a href="#auto-fresh-session">automatic fresh session</a> does start one,
+              at a fixed 120,000-token threshold or a compaction, with a countdown you can stop and
+              <strong>Go back</strong> afterwards. The arithmetic cannot prove the thing
               it depends on &mdash; that the work <em>partitions</em>, so a fresh session handed the
               memory brain's context does the same job. That is a claim about answer quality, not
               about tokens.
             </div>
 
+            <h3 id="auto-fresh-session">Automatic fresh session (v1.63.6)</h3>
+            <p>
+              Since v1.63.6 Termpolis starts the fresh session itself; the <strong>Fresh session</strong> button is gone.
+              Once a Claude Code session holds <strong>120,000 tokens</strong> of context at the end of a turn (input plus
+              cache reads plus cache writes, read from the session&rsquo;s own transcript), or when it compacts, Claude writes
+              a handoff note into Termpolis memory. Termpolis then quits it and starts a new session with the same model and
+              launch options, and memory hands the new session that exact note when it starts.
+            </p>
+            <ul class="detail-list">
+              <li><strong>Only when it is safe.</strong> It waits until Claude has finished its turn, has no background shell, agent or monitor running, has no message queued, and you have stopped typing.</li>
+              <li><strong>You can stop it.</strong> The header badge counts down 10 seconds; any key or <strong>Not now</strong> stops it, and that session is not asked again until it compacts.</li>
+              <li><strong>You can go back.</strong> The badge checks the new session received the note, names it, and offers <strong>Go back</strong>, which quits the new session and resumes the old one. Anything that fails leaves the old session running or resumable, says why, and offers <strong>Retry</strong>.</li>
+              <li><strong>On by default.</strong> Turn it off in <strong>Settings &rsaquo; Token Savings &rsaquo; Automatic fresh session</strong>; the badge then only says why one was due. Claude terminals only, never in a swarm or the conductor&rsquo;s terminal. Each relay is logged on this computer only.</li>
+            </ul>
+
             <h3>Offered before compaction (v1.59)</h3>
             <p>
+              <em>This describes v1.59 to v1.63.5; v1.63.6 replaced the offer with the automatic fresh session above.</em>
               Until v1.59 the <strong>Fresh session</strong> button appeared only after Claude had
               compacted, when the most expensive turns were already paid for. Now, when a terminal's
               conversation reaches a depth band where a fresh session would cut the cost per turn by
@@ -3072,6 +3089,21 @@ $env:ANTHROPIC_API_KEY      # PowerShell</code></pre>
               Linux .deb does the same (an update doesn't), and <code>Termpolis --disconnect-agents</code> does it from the
               command line on any platform.
             </p>
+            <h3 id="lean-mode">Lean mode (v1.64)</h3>
+            <p>
+              An opt-in instruction set that asks Claude Code and Codex to keep their changes small: read and trace the real
+              code first, reuse what is already there, and write as little new code as the job needs. It never cuts input
+              checks, error handling, security or tests. It is <strong>off until you turn it on</strong> in
+              <strong>Settings &rsaquo; Agent Integration &rsaquo; Lean mode</strong>, which needs your agents connected and
+              <em>Also load project memory when any Claude Code session starts</em> ticked, because that hook carries it.
+            </p>
+            <ul class="detail-list">
+              <li><strong>Claude Code</strong> gets a short lean note (about 600 characters) at the start of each session, a <code>termpolis-lean</code> skill, and two commands: <code>/termpolis-lean-review</code> checks your current changes and <code>/termpolis-lean-audit</code> reviews the whole project.</li>
+              <li><strong>Codex</strong> gets the lean note in its launch instructions. If you set your own <code>developer_instructions</code>, Termpolis leaves them alone and does not add it.</li>
+              <li><strong>Nothing of yours is overwritten.</strong> If you already have a skill or command with one of these names, Termpolis keeps yours and skips its own. It never writes into your project&rsquo;s files.</li>
+              <li><strong>Off removes it all.</strong> Unticking lean mode, Disconnect, or uninstalling removes every lean file Termpolis wrote. Changes apply to sessions started afterwards.</li>
+            </ul>
+
             <p>
               Whatever you choose, v1.49 also cleans up once after older versions: it removes a
               permission that let every Termpolis tool run without asking, the duplicate Termpolis

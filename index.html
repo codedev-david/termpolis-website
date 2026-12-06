@@ -172,10 +172,11 @@
             <ul class="detail-list">
               <li><strong>Compression on by default for Claude Code.</strong> A local proxy shrinks tool output and pasted images, never your words or the model's replies, and keeps the prompt cache intact.</li>
               <li><strong>The right model for each message.</strong> Turn it on and each message goes to the model and effort it needs, decided on your machine in milliseconds.</li>
-              <li><strong>A fresh session when it pays.</strong> When starting over would halve the cost of each turn, the pane offers a Fresh session that carries a handoff note forward.</li>
+              <li><strong>A fresh session, automatically.</strong> Once a Claude session holds 120k tokens of context or compacts, Termpolis starts a new one from a handoff note when Claude is idle. A 10-second countdown lets you stop it, and <em>Go back</em> returns you to the old session. On by default.</li>
+              <li><strong>Lean mode, if you want it.</strong> Asks Claude Code and Codex to read first, reuse what's there and write as little new code as the job needs, without cutting input checks, error handling, security or tests. Off until you turn it on.</li>
               <li><strong>An honest receipt.</strong> Savings are shown against compressible text, all input and your whole bill, so a big percentage is never mistaken for a big discount.</li>
             </ul>
-            <p class="read-more"><a href="docs.html#headroom">How Token Headroom works &rarr;</a> &nbsp; <a href="docs.html#choosing-the-model">Model per message &rarr;</a></p>
+            <p class="read-more"><a href="docs.html#headroom">How Token Headroom works &rarr;</a> &nbsp; <a href="docs.html#choosing-the-model">Model per message &rarr;</a> &nbsp; <a href="docs.html#lean-mode">Lean mode &rarr;</a></p>
           </div>
           <figure class="pillar-media">
             <button type="button" class="dashboard-thumb" data-lightbox="assets/screenshot-token-savings.png" data-lightbox-alt="Termpolis Settings, Token Savings: tokens saved, and the same saving stated against compressible text, all input and effective cost." aria-label="Open the Token Savings screenshot full size">
